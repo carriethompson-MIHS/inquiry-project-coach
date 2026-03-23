@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inquiry Paper Feedback</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg2: #f5f4f0;
+      --text: #1a1a18;
+      --text2: #5a5a56;
+      --text3: #9a9892;
+      --border: rgba(0,0,0,0.12);
+      --border2: rgba(0,0,0,0.22);
+      --radius: 8px;
+      --radius-lg: 12px;
+      --green-bg: #EAF3DE; --green-text: #3B6D11;
+      --amber-bg: #FAEEDA; --amber-text: #854F0B;
+      --blue-bg:  #E6F1FB; --blue-text:  #185FA5;
+      --gray-bg:  #F1EFE8; --gray-text:  #5F5E5A;
+      --red-bg:   #FCEBEB; --red-text:   #A32D2D;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1e1e1c; --bg2: #2a2a28;
+        --text: #e8e6de; --text2: #9a9890; --text3: #5a5856;
+        --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
+        --green-bg: #1a2f0a; --green-text: #8fcf58;
+        --amber-bg: #2e1f08; --amber-text: #f0b840;
+        --blue-bg:  #0a1e35; --blue-text:  #60a8e8;
+        --gray-bg:  #222220; --gray-text:  #9a9890;
+        --red-bg:   #2e0e0e; --red-text:   #e88080;
+      }
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg2);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg);
+      border-radius: 16px;
+      border: 0.5px solid var(--border);
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    .page-header { margin-bottom: 1.75rem; }
+    .page-header h1 { font-size: 22px; font-weight: 500; color: var(--text); margin-bottom: 5px; }
+    .page-header p  { font-size: 14px; color: var(--text2); line-height: 1.55; }
+
+    /* ---- KEY NOTICE ---- */
+    .key-notice {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 1.5rem;
+    }
+    .key-notice strong { font-weight: 500; display: block; margin-bottom: 2px; }
+    .key-notice code {
+      font-family: monospace;
+      background: rgba(0,0,0,0.08);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    /* ---- MODE TOGGLE ---- */
+    .mode-toggle { display: flex; gap: 8px; margin-bottom: 1.25rem; }
+    .mode-btn {
+      flex: 1; padding: 10px 14px; font-size: 13px; font-weight: 500;
+      border-radius: var(--radius); border: 0.5px solid var(--border2);
+      background: transparent; color: var(--text2); cursor: pointer;
+      transition: all 0.15s; font-family: var(--font);
+    }
+    .mode-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .mode-btn:not(.active):hover { background: var(--bg2); color: var(--text); }
+
+    /* ---- INFOBOX ---- */
+    .infobox {
+      background: var(--bg2); border-radius: var(--radius);
+      padding: 12px 16px; font-size: 13px; color: var(--text2);
+      line-height: 1.6; margin-bottom: 1rem;
+    }
+    .infobox strong { color: var(--text); font-weight: 500; }
+    .infobox ul { padding-left: 1.1rem; margin-top: 4px; }
+    .infobox li { margin-bottom: 3px; }
+    .infobox hr { border: none; border-top: 0.5px solid var(--border); margin: 10px 0; }
+
+    /* ---- FORM FIELDS ---- */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+    .field-mb  { margin-bottom: 1rem; }
+    label { display: block; font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 5px; }
+
+    input[type=text], textarea {
+      width: 100%; font-family: var(--font); font-size: 14px;
+      color: var(--text); background: var(--bg);
+      border: 0.5px solid var(--border2); border-radius: var(--radius);
+      padding: 9px 12px; transition: border-color 0.15s;
+    }
+    input[type=text]:focus, textarea:focus { outline: none; border-color: var(--text2); }
+    input[type=text]::placeholder, textarea::placeholder { color: var(--text3); }
+    textarea { min-height: 200px; resize: vertical; line-height: 1.6; }
+    .char-note { font-size: 12px; color: var(--text3); margin-top: 4px; margin-bottom: 1rem; }
+
+    /* ---- SUBMIT BUTTON ---- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 22px; font-size: 14px; font-weight: 500;
+      border-radius: var(--radius); border: none;
+      background: var(--text); color: var(--bg);
+      cursor: pointer; font-family: var(--font); transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.82; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; transform: none; }
+
+    .spinner {
+      width: 13px; height: 13px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white; border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---- ERROR ---- */
+    .error {
+      background: var(--red-bg); color: var(--red-text);
+      border-radius: var(--radius); padding: 12px 16px;
+      font-size: 13px; margin-top: 1rem; line-height: 1.5;
+    }
+
+    /* ---- FEEDBACK AREA ---- */
+    .feedback-area { margin-top: 1.5rem; }
+
+    .student-bar {
+      font-size: 13px; color: var(--text2);
+      padding-bottom: 12px; margin-bottom: 1rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .student-bar strong { color: var(--text); font-weight: 500; }
+
+    .fb-section {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem; margin-bottom: 12px;
+      background: var(--bg);
+    }
+    .fb-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .fb-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.07em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
+    }
+    .lb-green { background: var(--green-bg); color: var(--green-text); }
+    .lb-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .lb-blue  { background: var(--blue-bg);  color: var(--blue-text);  }
+    .lb-gray  { background: var(--gray-bg);  color: var(--gray-text);  }
+
+    .fb-title { font-size: 14px; font-weight: 500; color: var(--text); }
+    .fb-content { font-size: 14px; color: var(--text); line-height: 1.7; }
+    .fb-content ul { padding-left: 1.1rem; }
+    .fb-content li { margin-bottom: 6px; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 500;
+      padding: 2px 6px; border-radius: 3px; margin-right: 6px;
+    }
+
+    /* ---- COPY BAR ---- */
+    .copy-bar {
+      margin-top: 1.25rem; padding: 14px 16px;
+      background: var(--bg2); border-radius: var(--radius);
+      font-size: 13px; color: var(--text2); line-height: 1.6;
+    }
+    .copy-bar strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 4px; }
+    .copy-btn {
+      margin-top: 10px; padding: 8px 16px; font-size: 13px; font-weight: 500;
+      border-radius: var(--radius); border: 0.5px solid var(--border2);
+      background: transparent; color: var(--text); cursor: pointer; font-family: var(--font);
+    }
+    .copy-btn:hover { background: var(--bg); }
+    .copy-confirm { font-size: 13px; color: var(--green-text); margin-left: 10px; display: none; }
+
+    .reset-btn {
+      font-size: 13px; color: var(--text2); background: none;
+      border: none; cursor: pointer; text-decoration: underline;
+      padding: 0; display: block; margin-top: 1rem; font-family: var(--font);
+    }
+    .reset-btn:hover { color: var(--text); }
+
+    @media (max-width: 540px) {
+      .page { padding: 1.25rem 1.25rem 2rem; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="page-header">
+    <h1>Inquiry paper feedback</h1>
+    <p>Choose a mode below. Feedback is based on the Senior Inquiry Paper rubric — you will not receive rewrites or edits, only coaching.</p>
+  </div>
+
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="btnOutline" onclick="setMode('outline')">Outline feedback</button>
+    <button class="mode-btn" id="btnDraft" onclick="setMode('draft')">Draft section feedback</button>
+  </div>
+
+  <div id="inputArea">
+    <div class="field-row">
+      <div>
+        <label for="studentName">Your name</label>
+        <input type="text" id="studentName" placeholder="First and last name" />
+      </div>
+      <div>
+        <label for="inquiryTopic">Inquiry topic / question</label>
+        <input type="text" id="inquiryTopic" placeholder="e.g. How does X affect Y..." />
+      </div>
+    </div>
+
+    <div id="outlineInstructions" class="infobox">
+      <strong>What to include in your outline:</strong>
+      <ul>
+        <li>Your inquiry question (required — paste it first)</li>
+        <li>Your section headers and sub-questions</li>
+        <li>Your working thesis or central claim</li>
+        <li>Your 3 pieces of evidence per section — source title/type is enough, no full abstracts</li>
+        <li>Brief notes on argument structure or how sections connect</li>
+      </ul>
+      <hr>
+      <strong>Keep it lean:</strong> You do not need to paste full annotations, long summaries, or block quotes. Section headers + sub-questions + source citations is the right level of detail. Very long outlines produce less specific feedback.
+    </div>
+
+    <div id="draftInstructions" class="infobox" style="display:none;">
+      <strong>Instructions for draft feedback:</strong>
+      <ul>
+        <li>Paste <strong>one section at a time</strong> — roughly 3–4 pages. Do not paste your full paper.</li>
+        <li>Include your <strong>thesis statement</strong> in the field below, even if it doesn't appear in this section</li>
+        <li>Label which section of the paper this is so feedback is targeted</li>
+        <li>You can return and submit a different section once you've addressed this feedback</li>
+      </ul>
+      <hr>
+      <strong>Required — saving your feedback:</strong> After you receive feedback, you must copy it and paste it into a dedicated tab in your Google Doc draft titled "AI Feedback Log." Use the "Copy feedback" button at the bottom of your results. Your revision process may be reviewed — feedback you received and changes you made in response are both part of that record.
+    </div>
+
+    <div id="thesisField" style="display:none;" class="field-mb">
+      <label for="thesis">Your thesis statement</label>
+      <input type="text" id="thesis" placeholder="Paste your thesis here..." />
+    </div>
+
+    <div id="sectionField" style="display:none;" class="field-mb">
+      <label for="sectionLabel">Which section is this?</label>
+      <input type="text" id="sectionLabel" placeholder="e.g. Introduction, Background, Argument Section 2..." />
+    </div>
+
+    <label for="mainText" id="mainLabel">Your outline</label>
+    <textarea id="mainText" placeholder="Paste your outline here..."></textarea>
+    <p class="char-note" id="charNote"></p>
+
+    <button class="btn" id="submitBtn" onclick="submitFeedback()">Get feedback →</button>
+    <div id="errorArea"></div>
+  </div>
+
+  <div id="feedbackArea" class="feedback-area" style="display:none;"></div>
+
+</div>
+
+<script>
+  // ============================================================
+  // PASTE YOUR ANTHROPIC API KEY BELOW
+  // Get one at: https://console.anthropic.com/settings/keys
+  // Set a spending cap at: https://console.anthropic.com/settings/limits
+  // ============================================================
+  const API_KEY = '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';
+  // ============================================================
+
+  let currentMode = 'outline';
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('btnOutline').classList.toggle('active', mode === 'outline');
+    document.getElementById('btnDraft').classList.toggle('active', mode === 'draft');
+    document.getElementById('outlineInstructions').style.display = mode === 'outline' ? '' : 'none';
+    document.getElementById('draftInstructions').style.display = mode === 'draft' ? '' : 'none';
+    document.getElementById('thesisField').style.display = mode === 'draft' ? '' : 'none';
+    document.getElementById('sectionField').style.display = mode === 'draft' ? '' : 'none';
+    document.getElementById('mainLabel').textContent = mode === 'outline' ? 'Your outline' : 'Your draft section (3–5 pages max)';
+    document.getElementById('mainText').placeholder = mode === 'outline'
+      ? 'Paste your outline here...'
+      : 'Paste your draft section here (3–5 pages maximum)...';
+    document.getElementById('feedbackArea').style.display = 'none';
+    document.getElementById('errorArea').innerHTML = '';
+  }
+
+  document.getElementById('mainText').addEventListener('input', () => {
+    const len = document.getElementById('mainText').value.length;
+    document.getElementById('charNote').textContent = len > 0 ? len + ' characters' : '';
+  });
+
+  const OUTLINE_SYSTEM = `You are a writing coach reviewing a student's Senior Inquiry Paper outline. Your job is to give honest, specific, developmental feedback oriented toward the rubric criteria below. Do NOT rewrite, restructure, or complete any part of the outline. Do NOT suggest specific sentences, thesis statements, or section headings to replace the student's own words. Name specific things from their actual outline — not generic advice.
+
+RUBRIC CRITERIA (use these to frame your feedback):
+- Claim & Reasoning: Is the inquiry question focused and arguable (not a topic, not yes/no)? Is the central claim precise and significant? Does the outline show awareness of counterclaims or complexity?
+- Depth of Inquiry: Does the source plan show variety (qualitative + quantitative, scholarly, primary)? Is there a plan for 15+ sources? Are sources academically rigorous?
+- Organization/Structure: Do the planned sections build logically? Does each subtopic connect to the central claim? Is there a sense of synthesis rather than just listing?
+- Argument/Thematic Coherence: Is there a clear argument thread connecting sections? Does the outline move toward an actionable claim or meaningful outcome?
+
+Respond ONLY in this exact JSON format with no text before or after:
+{
+  "strengths": ["point 1", "point 2", "point 3"],
+  "develop": ["point 1", "point 2", "point 3"],
+  "questions": ["question 1", "question 2", "question 3"]
+}
+
+Rules: Do not rewrite anything. Do not suggest replacement language. Ask questions the student must answer themselves. Keep each point to 1-2 sentences. Be specific to what they actually wrote.`;
+
+  const DRAFT_SYSTEM = `You are a writing coach reviewing a section of a student's Senior Inquiry Paper. Your job is to give honest, specific, rubric-based feedback. Do NOT rewrite, edit, or complete any part of the draft. Do NOT provide replacement sentences, fixed passages, or corrected versions. Be specific — name things from the actual text.
+
+RUBRIC CRITERIA:
+1. Claim & Reasoning (20 pts): Precision and significance of claims. Background/context. Counterclaims. Actionable focus. Evidence supporting claims.
+2. Depth of Inquiry (20 pts): Quality and variety of sources used. Balance of qualitative and quantitative data. Academic rigor of sources cited.
+3. Organization & Structure (20 pts): Logical flow. Topic sentences and transitions. Each paragraph building toward the central claim. Synthesis language.
+4. Academic Voice & Vocabulary (15 pts): Precise, domain-specific language. No first/second person (unless qualitative data). No passive voice. Varied sentence structure.
+5. Graphics & Visual Formatting (10 pts): If visible in this section — are visuals relevant, varied, professionally embedded, and referenced per MLA? If not assessable, say so briefly.
+6. Conventions (15 pts): Sentence construction. MLA formatting. Grammar. Fragments or run-ons.
+
+For each category provide: what is working, what needs development, and 1 coaching question.
+
+Respond ONLY in this exact JSON format with no text before or after:
+{
+  "claim":        { "working": "...", "develop": "...", "question": "..." },
+  "inquiry":      { "working": "...", "develop": "...", "question": "..." },
+  "organization": { "working": "...", "develop": "...", "question": "..." },
+  "voice":        { "working": "...", "develop": "...", "question": "..." },
+  "visuals":      { "working": "...", "develop": "...", "question": "..." },
+  "conventions":  { "working": "...", "develop": "...", "question": "..." }
+}`;
+
+  async function submitFeedback() {
+    const name        = document.getElementById('studentName').value.trim();
+    const topic       = document.getElementById('inquiryTopic').value.trim();
+    const text        = document.getElementById('mainText').value.trim();
+    const thesis      = document.getElementById('thesis').value.trim();
+    const sectionLbl  = document.getElementById('sectionLabel').value.trim();
+
+    if (!name)              { showError('Please enter your name.'); return; }
+    if (!topic)             { showError('Please enter your inquiry topic or question.'); return; }
+    if (text.length < 80)   { showError('Please paste your ' + (currentMode === 'outline' ? 'outline' : 'draft section') + ' before requesting feedback.'); return; }
+    if (currentMode === 'draft' && !thesis) { showError('Please paste your thesis statement before submitting.'); return; }
+
+    if (API_KEY === 'YOUR_API_KEY_HERE') {
+      showError('No API key found. Open index.html in a text editor, find the line that says YOUR_API_KEY_HERE, and replace it with your Anthropic API key.');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner"></div> Reviewing...';
+    document.getElementById('errorArea').innerHTML = '';
+    document.getElementById('feedbackArea').style.display = 'none';
+
+    const userContent = currentMode === 'draft'
+      ? `Student: ${name}\nInquiry topic: ${topic}\nThesis: ${thesis}\nSection: ${sectionLbl || 'Not specified'}\n\nDraft text:\n${text}`
+      : `Student: ${name}\nInquiry topic: ${topic}\n\nOutline:\n${text}`;
+
+    try {
+      const resp = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': API_KEY,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: currentMode === 'outline' ? OUTLINE_SYSTEM : DRAFT_SYSTEM,
+          messages: [{ role: 'user', content: userContent }]
+        })
+      });
+
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({}));
+        showError('API error: ' + (err?.error?.message || resp.status + ' ' + resp.statusText));
+        resetBtn(); return;
+      }
+
+      const data = await resp.json();
+      const raw  = (data.content || []).map(b => b.text || '').join('');
+      let parsed;
+      try { parsed = JSON.parse(raw.replace(/```json|```/g, '').trim()); }
+      catch(e) { showError('Something went wrong parsing the feedback. Please try again.'); resetBtn(); return; }
+
+      currentMode === 'outline'
+        ? renderOutlineFeedback(parsed, name, topic)
+        : renderDraftFeedback(parsed, name, topic, thesis, sectionLbl);
+
+    } catch(e) {
+      showError('Network error — please check your connection and try again.');
+      resetBtn();
+    }
+  }
+
+  function studentBar(name, topic, extra) {
+    return `<div class="student-bar"><strong>${esc(name)}</strong> &nbsp;·&nbsp; ${esc(topic)}${extra ? ' &nbsp;·&nbsp; ' + esc(extra) : ''}</div>`;
+  }
+
+  function renderOutlineFeedback(data, name, topic) {
+    const area = document.getElementById('feedbackArea');
+    area.innerHTML = studentBar(name, topic, 'Outline feedback');
+    [
+      { key: 'strengths', label: 'Strengths',          cls: 'lb-green' },
+      { key: 'develop',   label: 'Areas to develop',   cls: 'lb-amber' },
+      { key: 'questions', label: 'Questions to sit with', cls: 'lb-blue' }
+    ].forEach(s => {
+      const items = data[s.key];
+      if (!items?.length) return;
+      const div = document.createElement('div');
+      div.className = 'fb-section';
+      div.innerHTML = `<div class="fb-header"><span class="fb-label ${s.cls}">${s.label}</span></div>
+        <div class="fb-content"><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`;
+      area.appendChild(div);
+    });
+    appendCopyBar(area, buildOutlinePlaintext(data, name, topic));
+    area.style.display = 'block';
+    document.getElementById('inputArea').style.display = 'none';
+    resetBtn();
+  }
+
+  const DRAFT_META = [
+    { key: 'claim',        title: 'Claim & reasoning',            pts: '20 pts' },
+    { key: 'inquiry',      title: 'Depth of inquiry',             pts: '20 pts' },
+    { key: 'organization', title: 'Organization & structure',     pts: '20 pts' },
+    { key: 'voice',        title: 'Academic voice & vocabulary',  pts: '15 pts' },
+    { key: 'visuals',      title: 'Graphics & visual formatting', pts: '10 pts' },
+    { key: 'conventions',  title: 'Conventions',                  pts: '15 pts' }
+  ];
+
+  function renderDraftFeedback(data, name, topic, thesis, sectionLbl) {
+    const area = document.getElementById('feedbackArea');
+    area.innerHTML = studentBar(name, topic, sectionLbl || 'Draft feedback');
+    DRAFT_META.forEach(m => {
+      const d = data[m.key];
+      if (!d) return;
+      const div = document.createElement('div');
+      div.className = 'fb-section';
+      div.innerHTML = `<div class="fb-header">
+          <span class="fb-label lb-gray">${m.pts}</span>
+          <span class="fb-title">${m.title}</span>
+        </div>
+        <div class="fb-content"><ul>
+          <li><span class="tag lb-green">Working</span>${esc(d.working)}</li>
+          <li><span class="tag lb-amber">Develop</span>${esc(d.develop)}</li>
+          <li><span class="tag lb-blue">Question</span>${esc(d.question)}</li>
+        </ul></div>`;
+      area.appendChild(div);
+    });
+    appendCopyBar(area, buildDraftPlaintext(data, name, topic, thesis, sectionLbl));
+    area.style.display = 'block';
+    document.getElementById('inputArea').style.display = 'none';
+    resetBtn();
+  }
+
+  function buildOutlinePlaintext(data, name, topic) {
+    const d = new Date().toLocaleDateString();
+    let t = `INQUIRY OUTLINE FEEDBACK\n${d}\nStudent: ${name}\nTopic: ${topic}\n${'='.repeat(44)}\n\n`;
+    t += `STRENGTHS\n${(data.strengths||[]).map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\n`;
+    t += `AREAS TO DEVELOP\n${(data.develop||[]).map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\n`;
+    t += `QUESTIONS TO SIT WITH\n${(data.questions||[]).map((s,i)=>`${i+1}. ${s}`).join('\n')}\n`;
+    return t;
+  }
+
+  function buildDraftPlaintext(data, name, topic, thesis, sectionLbl) {
+    const d = new Date().toLocaleDateString();
+    let t = `INQUIRY DRAFT FEEDBACK\n${d}\nStudent: ${name}\nTopic: ${topic}\nSection: ${sectionLbl||'Not specified'}\nThesis: ${thesis}\n${'='.repeat(44)}\n\n`;
+    DRAFT_META.forEach(m => {
+      const item = data[m.key];
+      if (!item) return;
+      t += `${m.title.toUpperCase()} (${m.pts})\n  Working: ${item.working}\n  Develop: ${item.develop}\n  Question: ${item.question}\n\n`;
+    });
+    return t;
+  }
+
+  function appendCopyBar(area, plaintext) {
+    const bar = document.createElement('div');
+    bar.className = 'copy-bar';
+    bar.innerHTML = `<strong>Required: paste this into your AI Feedback Log</strong>
+      Click "Copy feedback," then open your Google Doc draft, go to the tab titled <em>AI Feedback Log</em> (create it if you haven't yet), and paste. Your teacher may review both the feedback you received and the revisions you made in response.
+      <br><button class="copy-btn">Copy feedback</button>
+      <span class="copy-confirm">Copied!</span>`;
+    area.appendChild(bar);
+    bar.querySelector('.copy-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(plaintext).then(() => {
+        const c = bar.querySelector('.copy-confirm');
+        c.style.display = 'inline';
+        setTimeout(() => c.style.display = 'none', 2500);
+      });
+    });
+    const rb = document.createElement('button');
+    rb.className = 'reset-btn';
+    rb.textContent = 'Start over';
+    rb.onclick = resetTool;
+    area.appendChild(rb);
+  }
+
+  function showError(msg) {
+    document.getElementById('errorArea').innerHTML = `<div class="error">${msg}</div>`;
+  }
+  function resetBtn() {
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = false;
+    btn.innerHTML = 'Get feedback →';
+  }
+  function resetTool() {
+    ['studentName','inquiryTopic','thesis','sectionLabel','mainText'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.getElementById('charNote').textContent = '';
+    document.getElementById('feedbackArea').style.display = 'none';
+    document.getElementById('errorArea').innerHTML = '';
+    document.getElementById('inputArea').style.display = 'block';
+  }
+  function esc(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+</body>
+</html>
