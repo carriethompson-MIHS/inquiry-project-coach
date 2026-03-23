@@ -284,7 +284,6 @@
   // Get one at: https://console.anthropic.com/settings/keys
   // Set a spending cap at: https://console.anthropic.com/settings/limits
   // ============================================================
-  const API_KEY = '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';
   // ============================================================
 
   let currentMode = 'outline';
@@ -377,14 +376,11 @@ Respond ONLY in this exact JSON format with no text before or after:
       : `Student: ${name}\nInquiry topic: ${topic}\n\nOutline:\n${text}`;
 
     try {
-      const resp = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
+const resp = await fetch('/.netlify/functions/feedback', {        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-api-key': API_KEY,
           'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
+                  },
         body: JSON.stringify({
           model: 'claude-sonnet-4-20250514',
           max_tokens: 1000,
